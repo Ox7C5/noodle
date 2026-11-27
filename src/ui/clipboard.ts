@@ -24,7 +24,7 @@ if ($noodleClipboardText.Length -eq 0) { Set-Clipboard } else { Set-Clipboard -V
 
 export type ClipboardSpawn = (
   command: string[],
-  options: { stdin: Uint8Array },
+  options: { stdin: Uint8Array; stderr: "ignore" },
 ) => { exitCode: number }
 
 export function copyToClipboard(
@@ -41,7 +41,7 @@ export function copyToClipboard(
   for (const { cmd, platform: commandPlatform } of CLIPBOARD_CMDS) {
     if (commandPlatform !== platform) continue
     try {
-      const result = spawn(cmd, { stdin })
+      const result = spawn(cmd, { stdin, stderr: "ignore" })
       if (result.exitCode === 0) return true
     } catch {
       continue
