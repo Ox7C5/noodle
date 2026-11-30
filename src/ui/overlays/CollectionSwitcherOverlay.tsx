@@ -94,7 +94,11 @@ export function CollectionSwitcherOverlay({
       const pathFg = highlighted ? highlightedForeground : theme.textMuted
       return (
         <>
-          <text fg={fg} attributes={active ? TextAttributes.BOLD : undefined}>
+          <text
+            fg={fg}
+            attributes={active ? TextAttributes.BOLD : undefined}
+            flexShrink={0}
+          >
             {active ? "●" : " "}
           </text>
           <box flexDirection="column" flexGrow={1} minWidth={0}>
