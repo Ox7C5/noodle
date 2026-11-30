@@ -80,9 +80,12 @@ describe("copyToClipboard", () => {
       copyToClipboard(
         "café 🍜",
         mockRenderer(true),
-        (command, { stdin }) => {
+        (command, { stdin, stderr, stdout }) => {
           commands.push(command)
           expect(new TextDecoder().decode(stdin)).toBe("café 🍜")
+          expect(stderr).toBe("ignore")
+          expect(stdout).toBe("ignore")
+
           return { exitCode: 1 }
         },
         "linux",
